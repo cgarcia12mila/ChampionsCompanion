@@ -14,6 +14,8 @@ namespace ChampionsCompanion.App;
 public static class AppServices
 {
     public static ICardDao Cards { get; private set; } = null!;
+    public static IHeroDao Heroes { get; private set; } = null!;
+    public static IPackDao Packs { get; private set; } = null!;
     public static IDeckDao Decks { get; private set; } = null!;
     public static ILookupDao Lookups { get; private set; } = null!;
 
@@ -21,6 +23,8 @@ public static class AppServices
     {
         var store = InMemoryDataStore.Instance;
         Cards = new InMemoryCardDao(store);
+        Heroes = new InMemoryHeroDao(store);
+        Packs = new InMemoryPackDao(store);
         Decks = new InMemoryDeckDao(store);
         Lookups = new InMemoryLookupDao(store);
     }
