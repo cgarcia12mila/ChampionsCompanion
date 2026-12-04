@@ -7,6 +7,7 @@ namespace ChampionsCompanion.App;
 public partial class MainWindow : FluentWindow
 {
     public static Core.Model.Card? EditingCard { get; set; }
+    public static Deck? EditingDeck { get; set; }
 
     public MainWindow()
     {
