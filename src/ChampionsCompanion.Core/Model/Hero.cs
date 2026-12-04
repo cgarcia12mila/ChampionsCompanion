@@ -19,6 +19,8 @@ public class Hero
         .OrderBy(c => c.Code)
         .FirstOrDefault();
 
+    public string? ImagePath => IdentityCard?.ImagePath;
+
     /// <summary>The name on the alter-ego side, for example "Peter Parker".</summary>
     public string AlterEgoName => Cards
         .Where(c => c.Type?.Code == CardType.AlterEgo)
