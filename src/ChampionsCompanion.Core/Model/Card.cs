@@ -50,6 +50,11 @@ public class Card
     public int? ResourceMental { get; set; }
     public int? ResourceWild { get; set; }
 
+    /// <summary>True when the card shows at least one resource icon.</summary>
+    public bool HasResource =>
+        (ResourceEnergy ?? 0) > 0 || (ResourcePhysical ?? 0) > 0 ||
+        (ResourceMental ?? 0) > 0 || (ResourceWild ?? 0) > 0;
+
     /// <summary>Allies only.</summary>
     public int? Attack { get; set; }
     /// <summary>Allies only: consequential damage after attacking.</summary>
@@ -60,6 +65,9 @@ public class Card
     public int? ThwartCost { get; set; }
     /// <summary>Allies and identities.</summary>
     public int? Health { get; set; }
+
+    /// <summary>True when the card has attack, thwart or health.</summary>
+    public bool HasStats => Attack != null || Thwart != null || Health != null;
 
     /// <summary>Traits, each one ending with a period: "Avenger. Gamma."</summary>
     public string? Traits { get; set; }

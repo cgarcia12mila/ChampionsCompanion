@@ -11,6 +11,9 @@ public class InMemoryLookupDao : ILookupDao
 
     public InMemoryLookupDao(InMemoryDataStore store) => _store = store;
 
-    // TODO: implement the methods of ILookupDao over _store.Aspects, _store.CardTypes,
-    // _store.Packs and _store.Heroes.
+    public IReadOnlyList<Aspect> GetAspects() =>
+        _store.Aspects.Where(a => Aspect.PlayerCodes.Contains(a.Code)).OrderBy(a => a.Id).ToList();
+
+    public IReadOnlyList<CardType> GetCardTypes() =>
+        _store.CardTypes.Where(t => CardType.PlayerCodes.Contains(t.Code)).OrderBy(t => t.Id).ToList();
 }

@@ -11,5 +11,11 @@ public class InMemoryDeckDao : IDeckDao
 
     public InMemoryDeckDao(InMemoryDataStore store) => _store = store;
 
-    // TODO: implement the methods of IDeckDao over _store.Decks.
+    public IReadOnlyList<Deck> GetByCard(int cardId) =>
+        _store.Decks
+            .Where(d => d.Slots.Any(s => s.CardId == cardId))
+            .OrderBy(d => d.Name)
+            .ToList();
+
+    // TODO: implement the other methods of IDeckDao over _store.Decks.
 }

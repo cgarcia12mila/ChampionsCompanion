@@ -6,7 +6,11 @@ namespace ChampionsCompanion.Core.Data;
 /// Data access object (DAO) for the read-only lists that filters and combo boxes need:
 /// aspects, card types, packs and heroes.
 /// </summary>
-/// <remarks>TODO: add the methods you need, and implement them in <c>InMemoryLookupDao</c>.</remarks>
 public interface ILookupDao
 {
+    /// <summary>The player aspects (Aspect.PlayerCodes), ordered by id.</summary>
+    IReadOnlyList<Aspect> GetAspects();
+
+    /// <summary>The card types a player deck can contain (CardType.PlayerCodes), ordered by id.</summary>
+    IReadOnlyList<CardType> GetCardTypes();
 }
