@@ -75,6 +75,7 @@
     <None Remove="Images\Cards\01092.png" />
     <None Remove="Images\Cards\01093.png" />
     <None Remove="Images\nebula_background.jpg" />
+    <None Remove="Images\splash_background.webp" />
   </ItemGroup>
 
   <ItemGroup>
@@ -147,6 +148,7 @@
     <Resource Include="Images\Cards\01092.png" />
     <Resource Include="Images\Cards\01093.png" />
     <Resource Include="Images\nebula_background.jpg" />
+    <Resource Include="Images\splash_background.webp" />
   </ItemGroup>
 
   <ItemGroup>
